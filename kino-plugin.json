@@ -1,0 +1,50 @@
+{
+  "id": "susejinggames",
+  "name": "SusejingGames",
+  "version": "1.0.0",
+  "apiVersion": 14,
+  "entry": "plugin.js",
+  "description": "La biblia de juegos de Susejing: carpetas por consola (de PS1 a PS4, Switch, Wii, Xbox, portátiles y retro) y juegos de PC con portada, ficha y botón de descarga. Todo descarga desde TeraBox.",
+  "author": "Susejing",
+  "homepage": "https://github.com/Susejing/SusejingGames",
+  "hosts": [
+    "1024terabox.com",
+    "*.1024terabox.com",
+    "*.steamstatic.com",
+    "terabox.com",
+    "*.terabox.com",
+    "terabox.app",
+    "*.terabox.app",
+    "*.teraboxapp.com"
+  ],
+  "devices": [
+    "phone",
+    "tv",
+    "desktop"
+  ],
+  "capabilities": [
+    "screen"
+  ],
+  "categories": [
+    "games"
+  ],
+  "color": "#22C55E",
+  "screen": {
+    "label": "SusejingGames",
+    "labelEn": "SusejingGames",
+    "icon": "sports",
+    "menuOpens": "screen",
+    "opensFrom": [
+      "menu",
+      "settings"
+    ]
+  },
+  "recommends": [
+    "Susejing/AniJing",
+    "Susejing/kino-mangatrack"
+  ],
+  "signature": {
+    "authorKey": "be399eb52081ebfee672d8dc768ee2ddb3c141a0fd55f8238c8c2290add57e7a",
+    "value": "6df9aa3142167b277ddd1a3f57f4d1754222c130980b8513bc0f49802da3824a65b1e260ed1e2dba493f916308f90eb0037f6cce28c9d54f0fa021dd17cbfd02"
+  }
+}
