@@ -25,10 +25,12 @@
 // v1.4.0 «LA TERCERA PARTIDA»: le toca a la Xbox 360: 15 juegos del
 // canal con ficha, portada y descarga directa. Dead Island de PC
 // recupera portada real (la Definitive de Steam; su appid viejo murió).
+// v1.5.0 «LA CUARTA PARTIDA»: la Switch entra al baile: 16 juegos del
+// canal entre Mario, Halo del terror, Jedis y sushi.
 
 const TERABOX = 'https://1024terabox.com/s/19N2hFG0wVYUKYO2vQ0-PyQ';
 const KOFI = 'https://ko-fi.com/susejlegend';
-const VERSIÓN = '1.4.0 «La Tercera Partida»';
+const VERSIÓN = '1.5.0 «La Cuarta Partida»';
 
 /* Las portadas de colección de cada sección (data URIs JPEG 400x225,
  * cada una dentro del tope de 200000 caracteres de Kino). Se generaron
@@ -243,9 +245,29 @@ const JUEGOS_X360 = [
   { id: 'dainquis', titulo: 'Dragon Age: Inquisition', appid: 1222690, genero: 'RPG de acción', anio: 2014, link: 'https://teraboxapp.com/s/1rs3bDoF1kn0QBpIAqhx90g', desc: 'Una guerra civil entre magos y templarios desangra Thedas mientras una brecha se abre en el cielo. BioWare confirmó a Dorian, su primer personaje masculino jugable abiertamente homosexual: un mago de Tevinter.' }
 ];
 
+/* Los 16 juegos del tema «Juegos Switch» del canal, con su enlace directo. */
+const JUEGOS_SWITCH = [
+  { id: 'catherine', titulo: 'Catherine: Full Body', appid: 893180, genero: 'Puzzle y terror psicológico', anio: 2019, link: 'https://teraboxapp.com/s/1tG9R1SVEQpMbZq84Zu336A', desc: 'En el programa nocturno Golden Playhouse, su conductora lanza la pregunta: ¿si mueres en el mundo de los sueños, mueres también en el mundo real? Vincent Brooks, de 32 años y comprometido con su novia, vivirá esa pesadilla escalando sus miedos cada noche.' },
+  { id: 'crash4', titulo: 'Crash Bandicoot 4: It\u2019s About Time', appid: 1378990, genero: 'Plataformas', anio: 2020, link: 'https://teraboxapp.com/s/1cFxsFT33r2fN_5cdq2NQaA', desc: 'Neo Cortex y N. Tropy ahora apuntan al multiverso entero: Crash y Coco deben reunir cuatro máscaras cuánticas y trastocar las leyes de la realidad. Habilidades nuevas, más personajes jugables, dimensiones alternativas y jefes alocadísimos.' },
+  { id: 'detpikachu', titulo: 'Detective Pikachu Returns', genero: 'Aventura y deducción', anio: 2023, link: 'https://teraboxapp.com/s/1TJWNlEWF_dors0n1aKoRSg', desc: 'Segunda entrega: Tim Goodman y su Pikachu, ahora un dúo famoso de detectives en Ryme City, buscan al padre de Tim mientras una oscura conspiración intenta controlar a los Pokémon de la ciudad a voluntad.' },
+  { id: 'luigimansion3', titulo: 'Luigi\u2019s Mansion 3', genero: 'Aventura', anio: 2019, link: 'https://teraboxapp.com/s/1trnoTI8FXZ4jwBCYdvtbdg', desc: 'Luigi llega al hotel El Gran Descanso Real y Mario y sus amigos desaparecen. Con la Succionaentes GO-1000 y Gomiluigi hay que atacar, soplar y aspirar fantasmas piso por piso, y en la Torre del Horror formar equipo con hasta 8 jugadores.' },
+  { id: 'rdr2', titulo: 'Red Dead Redemption 2', appid: 1174180, genero: 'Mundo abierto', anio: 2018, link: 'https://teraboxapp.com/s/1OKGurWGQaAMlLqPeq81zAA', desc: 'América, 1899, el ocaso del Salvaje Oeste. Tras un atraco fallido en Blackwater, Arthur Morgan y la banda de Van der Linde huyen de agentes federales y cazarrecompensas, atracando y robando para sobrevivir mientras Arthur elige entre sus ideales y la lealtad a la banda.' },
+  { id: 'smodyssey', titulo: 'Super Mario Odyssey', genero: 'Plataformas', anio: 2017, link: 'https://teraboxapp.com/s/1-EofkttvN3711Y4TcAYR_w', desc: 'Plataformas en 3D al estilo de Super Mario 64 y Super Mario Sunshine: explora libremente los mundos abiertos del juego con Mario, que debe rescatar a la Princesa Peach, secuestrada por Bowser.' },
+  { id: 'smbwonder', titulo: 'Super Mario Bros. Wonder', genero: 'Plataformas', anio: 2023, link: 'https://teraboxapp.com/s/1DgeYZQvLhxRt7biykD_vAw', desc: 'El desplazamiento lateral clásico de Mario se vuelve una locura con la Flor Maravilla: tuberías que cobran vida, bolas con picos y eventos que hay que ver para creer. Hasta cuatro amigos en el modo local y la transformación de Mario Elefante.' },
+  { id: 're0s', titulo: 'Resident Evil 0', appid: 339340, genero: 'Survival horror', anio: 2002, link: 'https://teraboxapp.com/s/1xggni5tGxuYCobNIUe2WwA', desc: 'La oficial Rebecca Chambers y el criminal convicto Billy Coen exploran un centro de capacitación abandonado de Umbrella. Con el sistema Partner Zapping, se cambia el control entre ambos para resolver acertijos con las habilidades únicas de cada uno.' },
+  { id: 're5s', titulo: 'Resident Evil 5', appid: 21690, genero: 'Acción y terror', anio: 2009, link: 'https://teraboxapp.com/s/1qcD_4cJvsg9KeDfl11uO4Q', desc: 'Principios de 2009, cinco años después de Resident Evil 4: Chris Redfield, superviviente de la mansión Spencer y fundador de la B.S.A.A., es enviado junto a Sheva Alomar a investigar una amenaza bioterrorista en Kijuju.' },
+  { id: 're6s', titulo: 'Resident Evil 6', appid: 221040, genero: 'Acción y terror', anio: 2012, link: 'https://teraboxapp.com/s/1eaMHP25b7-trm9DzTDIXoA', desc: 'Entre 2012 y 2013, el presidente Adam Benford decide revelar la verdad sobre Raccoon City, pero el lugar es atacado por zombis: Leon S. Kennedy deberá tomar una de las decisiones más difíciles de la saga, junto a su compañera Helena Harper.' },
+  { id: 'allstars', titulo: 'Super Mario 3D All-Stars', genero: 'Plataformas', anio: 2020, link: 'https://teraboxapp.com/s/1U4DPo8K5xIjJ-CHoRuN-Eg', desc: 'Super Mario 64, Super Mario Sunshine y Super Mario Galaxy juntos y adaptados con mejor aspecto para Nintendo Switch: tres grandes clásicos del fontanero en una sola colección.' },
+  { id: 'mk8d', titulo: 'Mario Kart 8 Deluxe', genero: 'Carreras', anio: 2017, link: 'https://teraboxapp.com/s/1rDZZCe_RgZbHsaW8CbZ4qg', desc: 'Versión corregida y aumentada del kart de Wii U: todos sus circuitos, personajes y descargables, más los Inklings, el Rey Boo, Huesitos y Bowsy. Multijugador local para ocho pilotos, modo batalla renovado y dos objetos a la vez.' },
+  { id: 'kotor', titulo: 'Star Wars: Knights of the Old Republic', appid: 32370, genero: 'RPG', anio: 2003, link: 'https://teraboxapp.com/s/1lJxvk8CoUZTsZw6tnI0MIA', desc: '4000 años antes del Imperio Galáctico, miles de caballeros Jedi han caído contra los despiadados Sith. Eres la última esperanza de la Orden: ¿dominarás el poder de la Fuerza para salvar la República o te dejarás seducir por el lado oscuro?' },
+  { id: 'forceunleashed', titulo: 'Star Wars: The Force Unleashed', genero: 'Acción', anio: 2008, link: 'https://teraboxapp.com/s/1eBziwYQpuAkcj9jyTdhKRA', desc: 'Eres Starkiller, el aprendiz secreto de Darth Vader, entrenado para cazar y destruir Jedi. Poderes devastadores de la Fuerza, combos de sable y una historia inédita entre La venganza de los Sith y Una nueva esperanza; con controles de movimiento en los Joy-Con.' },
+  { id: 'splatoon3', titulo: 'Splatoon 3', genero: 'Shooter en tercera persona', anio: 2022, link: 'https://teraboxapp.com/s/1SOVb5ZAUoLNCxhael6TW1A', desc: 'Acción en tercera persona de Nintendo y Monolith Soft: pinta y dispara tinta en sus modos multijugador en línea y una nueva campaña para un jugador con las mecánicas habituales de la saga.' },
+  { id: 'davediver', titulo: 'DAVE THE DIVER', appid: 1868140, genero: 'Aventura y gestión', anio: 2023, link: 'https://teraboxapp.com/s/1nhX_z9sa_QL2ASlX8s33mQ', desc: 'Rol y aventura para un solo jugador: bucea y explora el fondo marino durante el día y gestiona un restaurante de sushi durante la noche, ayudando a Dave y sus extraños amigos a destapar los secretos de la misteriosa Fosa Azul.' }
+];
+
 /* El catálogo juego por juego de cada sección que ya lo tiene. Las
  * demás vitrinas siguen mostrando su nota de «próxima versión». */
-const CATALOGOS = { ps2: JUEGOS_PS2, xbox360: JUEGOS_X360 };
+const CATALOGOS = { ps2: JUEGOS_PS2, xbox360: JUEGOS_X360, switch: JUEGOS_SWITCH };
 const juegoDeSeccion = function (seccion, id) {
   const lista = CATALOGOS[String(seccion || '')];
   if (!lista) return null;
