@@ -27,10 +27,12 @@
 // recupera portada real (la Definitive de Steam; su appid viejo murió).
 // v1.5.0 «LA CUARTA PARTIDA»: la Switch entra al baile: 16 juegos del
 // canal entre Mario, Halo del terror, Jedis y sushi.
+// v1.6.0 «LA QUINTA PARTIDA»: la Wii enciende su catálogo: 8 juegos del
+// canal. Ninguna portada de Steam aquí: todo con el respaldo elegante.
 
 const TERABOX = 'https://1024terabox.com/s/19N2hFG0wVYUKYO2vQ0-PyQ';
 const KOFI = 'https://ko-fi.com/susejlegend';
-const VERSIÓN = '1.5.0 «La Cuarta Partida»';
+const VERSIÓN = '1.6.0 «La Quinta Partida»';
 
 /* Las portadas de colección de cada sección (data URIs JPEG 400x225,
  * cada una dentro del tope de 200000 caracteres de Kino). Se generaron
@@ -265,9 +267,21 @@ const JUEGOS_SWITCH = [
   { id: 'davediver', titulo: 'DAVE THE DIVER', appid: 1868140, genero: 'Aventura y gestión', anio: 2023, link: 'https://teraboxapp.com/s/1nhX_z9sa_QL2ASlX8s33mQ', desc: 'Rol y aventura para un solo jugador: bucea y explora el fondo marino durante el día y gestiona un restaurante de sushi durante la noche, ayudando a Dave y sus extraños amigos a destapar los secretos de la misteriosa Fosa Azul.' }
 ];
 
+/* Los 8 juegos del tema «Juegos Wii» del canal, con su enlace directo. */
+const JUEGOS_WII = [
+  { id: 'smg1', titulo: 'Super Mario Galaxy', genero: 'Plataformas', anio: 2007, link: 'https://teraboxapp.com/s/1TRXf0_oOjEwJT02aJTyvVg', desc: 'Peach invita a Mario a la gran fiesta del Reino Champiñón, pero Bowser ataca y se lleva a la princesa en una nave con forma de barco para gobernar un universo con ella. Mario despierta confundido en el espacio y, tras pillar a los tres conejos que le propone un Destello, sube a la torre donde conoce a Rosalina.' },
+  { id: 'smg2', titulo: 'Super Mario Galaxy 2', genero: 'Plataformas', anio: 2010, link: 'https://teraboxapp.com/s/1sRrBNe8jxmi__KhncTAqvQ', desc: 'Mario llega al castillo de Peach para celebrar el festival de los cometas y se topa con un Bowser gigante que aplasta todo con la princesa en su mano y se marcha a crear una nueva galaxia. Llevado a un planetarium, unas estrellas le piden buscar superestrellas para que la nave funcione; esa búsqueda también lo guiará hasta Bowser.' },
+  { id: 'calling', titulo: 'The Calling', genero: 'Terror', anio: 2009, link: 'https://teraboxapp.com/s/1Mh2L-3t4WcfQGI2uKZj52A', desc: 'Exclusivo de Wii: una propuesta basada en la exploración, la aventura, el miedo escénico y las fobias, dejando la acción en segundo plano. El personaje se bastará de su teléfono móvil de última generación para sobrevivir.' },
+  { id: 'juon', titulo: 'Ju-On: The Grudge', genero: 'Terror', anio: 2009, link: 'https://teraboxapp.com/s/1wVtoj7QWiF7CzxezhIFF6A', desc: 'La familia Yamada se muda a la casa maldita de los Saeki sin saber los hechos ocurridos allí: Erika, su hermano Ken, sus padres Miki y Hiro y la perra Ivy. Antes de su llegada, dos adolescentes que entraron a la casa ya conocieron la sombra de la cocina.' },
+  { id: 'crashtitanswii', titulo: 'Crash of the Titans', genero: 'Plataformas', anio: 2007, link: 'https://teraboxapp.com/s/1kOn9aKegCI2ofUtPVHNCMA', desc: 'Coco termina su reciclador de mantequilla y manda a Crash por una herramienta; al volver, ve el dirigible de Cortex llevándose a Coco y a Aku Aku. Crash arroja un proyectil y Aku Aku cae en lo profundo del bosque.' },
+  { id: 'crashmomwii', titulo: 'Crash: Mind Over Mutant', genero: 'Plataformas', anio: 2008, link: 'https://teraboxapp.com/s/1Mk_JTW7XuP-y0d3ToVmMRQ', desc: 'Un año después de Crash of the Titans: Cortex y N. Brio crean el NUV, un aparato que transforma a las criaturas en poderosas fieras, y lo anuncian por televisión engañando a Crash, Coco y Crunch con falsas tareas beneficiosas.' },
+  { id: 'castjudg', titulo: 'Castlevania Judgment', genero: 'Lucha', anio: 2008, link: 'https://teraboxapp.com/s/1BqjB6TnpBSptoNdvSt9Frg', desc: 'Reúne a las muchas generaciones de cazadores de vampiros, incluido el temible clan Belmont, junto a los aliados más formidables de Drácula, y los enfrenta entre sí en el primer juego de lucha de Castlevania jamás creado.' },
+  { id: 'allstar25', titulo: 'Super Mario All-Stars: Edición 25 Aniversario', genero: 'Plataformas', anio: 2010, link: 'https://teraboxapp.com/s/1fZyhC98x38MPi3uifp8XxA', desc: 'Cuatro clásicos de plataformas de la era NES pulidos con gráficos y sonidos al estilo SNES en un único disco de Wii: las raíces de Mario en su Edición 25 Aniversario, con libertad para guardar tus progresos y revisitar mundos ya finalizados.' }
+];
+
 /* El catálogo juego por juego de cada sección que ya lo tiene. Las
  * demás vitrinas siguen mostrando su nota de «próxima versión». */
-const CATALOGOS = { ps2: JUEGOS_PS2, xbox360: JUEGOS_X360, switch: JUEGOS_SWITCH };
+const CATALOGOS = { ps2: JUEGOS_PS2, xbox360: JUEGOS_X360, switch: JUEGOS_SWITCH, wii: JUEGOS_WII };
 const juegoDeSeccion = function (seccion, id) {
   const lista = CATALOGOS[String(seccion || '')];
   if (!lista) return null;

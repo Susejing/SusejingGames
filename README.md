@@ -5,6 +5,8 @@ La biblia de juegos de Susejing dentro de Kino: un catálogo de «Mis Juegos By 
 retro— y el catálogo de **Juegos PC By SusejLegend** juego por juego, con portada,
 ficha y botón de descarga que abre TeraBox.
 
+- **v1.6.0 «La Quinta Partida»**: la Wii enciende su catálogo: 8 juegos del
+  canal (las dos galaxias de Mario, el terror de The Calling y Ju-On…).
 - **v1.5.0 «La Cuarta Partida»**: la Switch entra al baile: 16 juegos del
   canal (Mario, Resident Evil, Star Wars, Red Dead…) con ficha y descarga directa.
 - **v1.4.0 «La Tercera Partida»**: le toca a la **Xbox 360**: 15 juegos del
