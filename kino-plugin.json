@@ -1,10 +1,10 @@
 {
   "id": "susejinggames",
   "name": "SusejingGames",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "apiVersion": 14,
   "entry": "plugin.js",
-  "description": "La biblia de juegos de Susejing: 32 sistemas de consola y 70 juegos de PC con portada, ficha y descarga directa desde TeraBox (con los enlaces del canal Susejing Multiverse).",
+  "description": "La biblia de juegos de Susejing: 33 secciones con portada de colección propia, catálogo de 70 juegos de PC con ficha y descarga directa desde TeraBox (enlaces del canal Susejing Multiverse).",
   "author": "Susejing",
   "homepage": "https://github.com/Susejing/SusejingGames",
   "hosts": [
@@ -47,6 +47,6 @@
   ],
   "signature": {
     "authorKey": "be399eb52081ebfee672d8dc768ee2ddb3c141a0fd55f8238c8c2290add57e7a",
-    "value": "a18b7efa598e253ddb469e80172c7e6ea0ef8c7f67d5796840c7c23c6a22d3721202f723d617ea20deb7f539fd5414081c836c0240604eac559babc56f46cf0a"
+    "value": "9d7bbba956db7e27cc7c9eac0e52bee36f57c7bb9b59ff1e3d9efe7020438ba7792f632e8dae5cca439d4421dd640afa8bb664c8706cbdb12d55664cc17d1108"
   }
 }

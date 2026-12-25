@@ -5,6 +5,9 @@ La biblia de juegos de Susejing dentro de Kino: un catálogo de «Mis Juegos By 
 retro— y el catálogo de **Juegos PC By SusejLegend** juego por juego, con portada,
 ficha y botón de descarga que abre TeraBox.
 
+- **v1.2.0 «La Vitrina»**: cada sección estrena su portada de colección (33
+  portadas incrustadas en el plugin, abre sin red) y «Juegos PC» es una tarjeta
+  más del mosaico; tocar una consola abre su vitrina con portada grande.
 - **v1.1.0 «El Multiverso»**: 70 juegos de PC con los 47 enlaces directos del canal
   [Susejing Multiverse](https://t.me/SusejingMultiverse) y filtros por categoría.
 - **v1.0.1 «La Barra Limpia»**: sin doble barra de título — Kino pone la suya.
