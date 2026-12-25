@@ -1,7 +1,7 @@
 {
   "id": "susejinggames",
   "name": "SusejingGames",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "apiVersion": 14,
   "entry": "plugin.js",
   "description": "La biblia de juegos de Susejing: 33 secciones con portada de colección, catálogos de 70 juegos de PC, 8 de PS2, 15 de Xbox 360, 16 de Switch y 8 de Wii, ahora con portadas reales de internet en casi todas las fichas.",
@@ -18,8 +18,8 @@
     "*.teraboxapp.com",
     "1024tera.com",
     "*.1024tera.com",
-    "upload.wikimedia.org",
-    "*.wikimedia.org"
+    "cdn.mobygames.com",
+    "*.mobygames.com"
   ],
   "devices": [
     "phone",
@@ -49,6 +49,6 @@
   ],
   "signature": {
     "authorKey": "be399eb52081ebfee672d8dc768ee2ddb3c141a0fd55f8238c8c2290add57e7a",
-    "value": "3389dcc8287d2537975e3d8779a957d9df30dcbfb47c780851c266c3fb218b971f09cb6ef0f84d22adaf6e6298b6e915a7434b9390d010e654f958530130b00f"
+    "value": "5f46b97130c24045c4c166fb8c362df1b7f2a821799952ed9296ea0b509534db44cf436cc883436ff0219b050135414ef8962213a7674f2c5a173d95f991cb03"
   }
 }
