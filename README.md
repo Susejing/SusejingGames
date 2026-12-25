@@ -2,12 +2,15 @@
 
 La biblia de juegos de Susejing dentro de Kino: un catálogo de «Mis Juegos By Susej»
 (TeraBox) con carpetas por consola —de PS1 a PS4, Switch, Wii, Xbox, portátiles y
-retro— y la carpeta de **Juegos PC By SusejLegend** juego por juego, con portada,
+retro— y el catálogo de **Juegos PC By SusejLegend** juego por juego, con portada,
 ficha y botón de descarga que abre TeraBox.
 
+- **v1.1.0 «El Multiverso»**: 70 juegos de PC con los 47 enlaces directos del canal
+  [Susejing Multiverse](https://t.me/SusejingMultiverse) y filtros por categoría.
 - **v1.0.1 «La Barra Limpia»**: sin doble barra de título — Kino pone la suya.
 - **v1.0.0 «La Primera Partida»**: catálogo estático, abre instantáneo y sin red.
-- Toda descarga abre el navegador en la carpeta compartida de TeraBox.
+- La descarga de los juegos del canal abre su enlace directo; el resto abre la
+  carpeta compartida de TeraBox en el navegador.
 - Los enlaces directos a cada carpeta de consola se irán agregando versión a versión.
 
 ¿Te sirvió? Apoya a Susejing en [Ko-fi](https://ko-fi.com/susejlegend).

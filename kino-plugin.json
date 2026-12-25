@@ -1,10 +1,10 @@
 {
   "id": "susejinggames",
   "name": "SusejingGames",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "apiVersion": 14,
   "entry": "plugin.js",
-  "description": "La biblia de juegos de Susejing: carpetas por consola (de PS1 a PS4, Switch, Wii, Xbox, portátiles y retro) y juegos de PC con portada, ficha y botón de descarga. Todo descarga desde TeraBox.",
+  "description": "La biblia de juegos de Susejing: 32 sistemas de consola y 70 juegos de PC con portada, ficha y descarga directa desde TeraBox (con los enlaces del canal Susejing Multiverse).",
   "author": "Susejing",
   "homepage": "https://github.com/Susejing/SusejingGames",
   "hosts": [
@@ -15,7 +15,9 @@
     "*.terabox.com",
     "terabox.app",
     "*.terabox.app",
-    "*.teraboxapp.com"
+    "*.teraboxapp.com",
+    "1024tera.com",
+    "*.1024tera.com"
   ],
   "devices": [
     "phone",
@@ -45,6 +47,6 @@
   ],
   "signature": {
     "authorKey": "be399eb52081ebfee672d8dc768ee2ddb3c141a0fd55f8238c8c2290add57e7a",
-    "value": "f8ee18274e285027f19af968045707f1f513a56851f786b326e968035095cf3c7a8bd97b4ac0cba0f80b964d9d56f50e0e40c23f2600702dcfd3a1a783616101"
+    "value": "a18b7efa598e253ddb469e80172c7e6ea0ef8c7f67d5796840c7c23c6a22d3721202f723d617ea20deb7f539fd5414081c836c0240604eac559babc56f46cf0a"
   }
 }
