@@ -5,6 +5,12 @@ La biblia de juegos de Susejing dentro de Kino: un catálogo de «Mis Juegos By 
 retro— y el catálogo de **Juegos PC By SusejLegend** juego por juego, con portada,
 ficha y botón de descarga que abre TeraBox.
 
+- **v1.11.0 «La Onceava Partida»**: Kino cortaba el mosaico de PC en ~119 fichas
+  sin avisar; ahora el catálogo se navega por páginas de a 90 con botones
+  «‹ Anterior» y «Siguiente ›» (189 juegos en 3 páginas, todos a la vista).
+  Además, 5 juegos nuevos de la última tanda de TeraBox: Bully: Scholarship
+  Edition, White Day, Little Nightmares, Fatal Frame: Maiden of Black Water
+  y Crash Bandicoot N. Sane Trilogy.
 - **v1.10.0 «La Décima Partida»**: la segunda tanda de TeraBox: 61 juegos más
   de PC (184 en total), de Hollow Knight y The Witcher 3 a Dead Space, Silent
   Hill, Prince of Persia, Minecraft, Halo 2, NFS Carbon/Most Wanted Redux y

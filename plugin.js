@@ -318,7 +318,12 @@ const JUEGOS_PC = [
   { id: 'medalofhonor', titulo: 'Medal of Honor: Limited Edition', img: 'https://cdn.mobygames.com/covers/6299850-medal-of-honor-tier-1-edition-windows-front-cover.jpg', carpeta: 'Medal Of Honor Limited Edition', appid: null, cat: 'shooter', genero: 'Shooter bélico', anio: 2010, desc: 'Los Tier 1 en Afganistán: el regreso moderno de Medal of Honor. Edición Limitada.' },
   { id: 'r6vegasco', titulo: 'Tom Clancy’s Rainbow Six: Vegas Colección', img: 'https://cdn.mobygames.com/covers/6726930-tom-clancys-rainbow-six-vegas-collection-windows-front-cover.jpg', carpeta: 'Tom Clancy’s Rainbow Six Vegas Collection', appid: null, cat: 'shooter', genero: 'Shooter táctico', anio: 2006, desc: 'Rainbow Six en el corazón del casino: la colección con Vegas 1 y 2 y su campaña en primera persona.' },
   { id: 'dayofthezombie', titulo: 'Day of the Zombie', carpeta: 'DOTZ.iso', appid: null, cat: 'shooter', genero: 'Shooter zombi', anio: 2009, desc: 'El shooter zombi de diversión directa: hordas, ametralladoras y puro arcade de 2009.' },
-  { id: 'fnafopensource', titulo: 'FNaF: Open Source (Beta)', carpeta: 'FNaF Open Source BETA', appid: null, cat: 'terror', genero: 'Terror', anio: 2021, desc: 'La recreación de código abierto del Five Nights at Freddy’s original, en beta: Freddy rehecho por la comunidad.' }
+  { id: 'fnafopensource', titulo: 'FNaF: Open Source (Beta)', carpeta: 'FNaF Open Source BETA', appid: null, cat: 'terror', genero: 'Terror', anio: 2021, desc: 'La recreación de código abierto del Five Nights at Freddy’s original, en beta: Freddy rehecho por la comunidad.' },
+  { id: 'bullypc', titulo: 'Bully: Scholarship Edition', carpeta: 'Bully.iso', appid: 12200, cat: 'accion', genero: 'Acción y aventura', anio: 2008, desc: 'Jimmy Hopkins sobrevive la academia Bullworth: clases, pandillas y bromas pesadas en la escuela más despiadada de Rockstar.' },
+  { id: 'whiteday', titulo: 'White Day: A Labyrinth Named School', carpeta: 'White Day A Labyrinth Named School.iso', appid: 466130, cat: 'terror', genero: 'Survival horror', anio: 2017, desc: 'La escuela Yeondu de noche, sin armas y con un vigilante que patrulla: el survival coreano donde solo puedes correr y esconderte.' },
+  { id: 'littlenightmares', titulo: 'Little Nightmares', carpeta: 'Little Nightmares.iso', appid: 424840, cat: 'terror', genero: 'Terror y plataformas', anio: 2017, desc: 'Six escapa del Vientre, un mundo de gigantes hambrientos: sigilo y plataformas del estudio Tarsier.' },
+  { id: 'fatalframe', titulo: 'FATAL FRAME: Maiden of Black Water', carpeta: 'FATAL FRAME PROJECT ZERO Maiden of Black Wate.iso', appid: 1732190, cat: 'terror', genero: 'Survival horror', anio: 2021, desc: 'El monte Hikami y sus cascadas de almas: retrata a los fantasmas con la Cámara del Obscura antes de que te alcancen.' },
+  { id: 'nsane', titulo: 'Crash Bandicoot N. Sane Trilogy', carpeta: 'Crash Bandicoot N. Sane Trilogy.iso', appid: 731490, cat: 'accion', genero: 'Plataformas', anio: 2018, desc: 'Los tres primeros Crash remasterizados: la trilogía clásica de Naughty Dog con Wumpa y Aku Aku a plena potencia.' }
 ];
 
 /* Las categorías de la vista de PC (los chips del filtro). */
@@ -558,16 +563,37 @@ const arbolInicio = function () {
   };
 };
 
-/* La vista del catálogo de PC: chips de categoría + mosaico filtrado. */
+/* La vista del catálogo de PC: chips de categoría + mosaico filtrado.
+ * Kino corta el mosaico tras ~119 fichas, así que el catálogo viaja en
+ * páginas de 90 con Anterior/Siguiente (detectado en la 1.11.0). */
+const POR_PAGINA = 90;
 const arbolPc = function (state) {
   const filtro = state && typeof state.filtro === 'string' && CATS.some(function (c) { return c.value === state.filtro; }) ? state.filtro : 'todas';
   const lista = filtro === 'todas' ? JUEGOS_PC : JUEGOS_PC.filter(function (j) { return j.cat === filtro; });
+  const paginas = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
+  let pagina = state && typeof state.pagina === 'number' && isFinite(state.pagina) ? Math.floor(state.pagina) : 0;
+  if (pagina < 0) pagina = 0;
+  if (pagina > paginas - 1) pagina = paginas - 1;
+  const visibles = lista.slice(pagina * POR_PAGINA, pagina * POR_PAGINA + POR_PAGINA);
   const cuerpo = [
     { type: 'Text', text: 'Juegos de PC', textEn: 'PC games', style: 'h2', bold: true },
     { type: 'Text', text: lista.length + ' de ' + JUEGOS_PC.length + ' juegos. Toca una portada para ver su ficha y descargar.', textEn: lista.length + ' of ' + JUEGOS_PC.length + ' games. Tap a cover to see its card and download.', style: 'caption' },
     { type: 'Chips', key: 'chipsPc', options: CATS, value: filtro, onChanged: 'filtroPc' },
-    { type: 'GridView', key: 'juegosPc', columns: { compact: 2, medium: 3, expanded: 6 }, gap: 8, children: lista.map(function (j) { return fichaJuego(j); }) }
+    { type: 'GridView', key: 'juegosPc', columns: { compact: 2, medium: 3, expanded: 6 }, gap: 8, children: visibles.map(function (j) { return fichaJuego(j); }) }
   ];
+  if (paginas > 1) {
+    const fila = { type: 'Row', key: 'paginaPc', gap: 12, mainAxisAlignment: 'center', crossAxisAlignment: 'center', children: [] };
+    if (pagina > 0) fila.children.push({
+      type: 'Card', key: 'pagPrev', flush: true, onTap: { event: 'paginarPc', arg: filtro + ':' + (pagina - 1) },
+      children: [{ type: 'Text', text: '‹ Anterior', textEn: '‹ Previous', style: 'label', bold: true, padding: { x: 14, y: 10 } }]
+    });
+    fila.children.push({ type: 'Text', text: 'Página ' + (pagina + 1) + ' de ' + paginas, textEn: 'Page ' + (pagina + 1) + ' of ' + paginas, style: 'label', padding: { y: 10 } });
+    if (pagina < paginas - 1) fila.children.push({
+      type: 'Card', key: 'pagNext', flush: true, onTap: { event: 'paginarPc', arg: filtro + ':' + (pagina + 1) },
+      children: [{ type: 'Text', text: 'Siguiente ›', textEn: 'Next ›', style: 'label', bold: true, padding: { x: 14, y: 10 } }]
+    });
+    cuerpo.push(fila);
+  }
   return {
     type: 'Scaffold',
     body: {
@@ -727,7 +753,15 @@ async function screenEvent(e) {
   if (nombre === 'filtroPc') {
     const v = String(ev.value || 'todas');
     const ok = CATS.some(function (c) { return c.value === v; });
-    return { state: { filtro: ok ? v : 'todas' } };
+    return { state: { filtro: ok ? v : 'todas', pagina: 0 } };
+  }
+  if (nombre === 'paginarPc') {
+    const arg = String(ev.arg || '');
+    const corte = arg.indexOf(':');
+    const f = corte > 0 ? arg.slice(0, corte) : '';
+    const p = corte > 0 ? parseInt(arg.slice(corte + 1), 10) : NaN;
+    const okF = CATS.some(function (c) { return c.value === f; }) ? f : 'todas';
+    return { state: { filtro: okF, pagina: isFinite(p) && p >= 0 && p < 30 ? p : 0 } };
   }
   if (nombre === 'volver') return { route: { pop: true } };
   return null;
