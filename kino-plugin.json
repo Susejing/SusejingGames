@@ -1,10 +1,10 @@
 {
   "id": "susejinggames",
   "name": "SusejingGames",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "apiVersion": 14,
   "entry": "plugin.js",
-  "description": "La biblia de juegos de Susejing: 33 secciones con portada de colección, catálogo de 123 juegos de PC (todos con portada real), 8 de PS2, 15 de Xbox 360, 16 de Switch, 8 de Wii y 4 de PS3, listos para descargar por TeraBox.",
+  "description": "La biblia de juegos de Susejing: 33 secciones con portada de colección y catálogo de 184 juegos de PC con portada real (Steam o caja original), 8 de PS2, 15 de Xbox 360, 16 de Switch, 8 de Wii y 4 de PS3, por TeraBox.",
   "author": "Susejing",
   "homepage": "https://github.com/Susejing/SusejingGames",
   "hosts": [
@@ -49,6 +49,6 @@
   ],
   "signature": {
     "authorKey": "be399eb52081ebfee672d8dc768ee2ddb3c141a0fd55f8238c8c2290add57e7a",
-    "value": "ae2cba84e8cfdd2bd5670616cb59fe841f2b73bc8fb6f6373b21d480d78a93ebd6bb673ac18243a71108da256eb6c0817012cb0602d1f5785a30dad4c367d60c"
+    "value": "7c7b5180f0f14b3511a6e5231762fa0abeeb6d2a72dd07758133fd9f7a7e6bce4ebc227201422ae9c54041ba91a7da415cf54e194b35016230be2af1ca83ab0b"
   }
 }

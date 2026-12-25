@@ -5,6 +5,11 @@ La biblia de juegos de Susejing dentro de Kino: un catálogo de «Mis Juegos By 
 retro— y el catálogo de **Juegos PC By SusejLegend** juego por juego, con portada,
 ficha y botón de descarga que abre TeraBox.
 
+- **v1.10.0 «La Décima Partida»**: la segunda tanda de TeraBox: 61 juegos más
+  de PC (184 en total), de Hollow Knight y The Witcher 3 a Dead Space, Silent
+  Hill, Prince of Persia, Minecraft, Halo 2, NFS Carbon/Most Wanted Redux y
+  Ghost Recon; las colecciones de juegos ya cubiertos quedan fuera y las
+  descargas sin enlace abren la raíz de TeraBox.
 - **v1.9.0 «La Novena Partida»**: el catálogo de PC casi se duplica: 53 juegos
   nuevos con portada real (Steam o caja de MobyGames) y sinopsis propia; mientras
   llegan sus enlaces, la descarga abre la raíz de TeraBox y la ficha liviana del
