@@ -5,6 +5,7 @@ La biblia de juegos de Susejing dentro de Kino: un catálogo de «Mis Juegos By 
 retro— y la carpeta de **Juegos PC By SusejLegend** juego por juego, con portada,
 ficha y botón de descarga que abre TeraBox.
 
+- **v1.0.1 «La Barra Limpia»**: sin doble barra de título — Kino pone la suya.
 - **v1.0.0 «La Primera Partida»**: catálogo estático, abre instantáneo y sin red.
 - Toda descarga abre el navegador en la carpeta compartida de TeraBox.
 - Los enlaces directos a cada carpeta de consola se irán agregando versión a versión.

@@ -4,10 +4,13 @@
 // (TeraBox): carpetas por consola, juegos de PC con portada y ficha, y
 // cada descarga abre TeraBox en el navegador. Sin red, sin candados:
 // el catálogo viaja entero dentro del plugin y abre instantáneo.
+// v1.0.1 «LA BARRA LIMPIA»: el AppBar propio se retira de todas las
+// pantallas — Kino ya pone su barra nativa con el nombre del plugin y
+// la nuestra quedaba repetida encima (la «doble barra» del teléfono).
 
 const TERABOX = 'https://1024terabox.com/s/19N2hFG0wVYUKYO2vQ0-PyQ';
 const KOFI = 'https://ko-fi.com/susejlegend';
-const VERSIÓN = '1.0.0 «La Primera Partida»';
+const VERSIÓN = '1.0.1 «La Barra Limpia»';
 
 /* Portada vertical (2:3) de Steam por appid; los juegos sin appid
  * (Sonic Unleashed, Terror Portable 4K) usan el respaldo del Image. */
@@ -163,15 +166,6 @@ const arbolInicio = function () {
   cuerpo.push({ type: 'Text', text: 'SusejingGames v' + VERSIÓN + ' · Los juegos no se alojan aquí: la descarga vive en «Mis Juegos By Susej» de Susejing en TeraBox.', textEn: 'SusejingGames · Games are not hosted here: downloads live in Susejing\u2019s TeraBox.', style: 'caption' });
   return {
     type: 'Scaffold',
-    appBar: {
-      type: 'AppBar', mergeWithKinoBar: true, dense: true,
-      title: 'SusejingGames', titleEn: 'SusejingGames',
-      leading: { type: 'IconButton', icon: 'close', labelText: 'Cerrar', labelTextEn: 'Close', onPressed: { close: true } },
-      actions: [
-        { type: 'IconButton', icon: 'open_in_new', labelText: 'Abrir TeraBox', labelTextEn: 'Open TeraBox', onPressed: { go: { url: { href: TERABOX, title: 'Mis Juegos By Susej — TeraBox' } } } },
-        { type: 'IconButton', icon: 'heart', labelText: 'Donar', labelTextEn: 'Donate', onPressed: { go: { url: { href: KOFI, title: 'Apoyar a Susejing en Ko-fi' } } } }
-      ]
-    },
     body: {
       type: 'SingleChildScrollView', flex: 1,
       children: [{ type: 'Column', gap: 16, padding: { compact: 12, medium: 16, expanded: 24 }, children: cuerpo }]
@@ -195,15 +189,11 @@ const arbolJuego = function (j) {
         { type: 'TextButton', labelText: 'Donar', labelTextEn: 'Donate', onPressed: { go: { url: { href: KOFI, title: 'Apoyar a Susejing en Ko-fi' } } } }
       ]
     },
-    { type: 'Text', text: '¿El juego que buscas no está? La carpeta completa de PC vive en «Mis Juegos By Susej».', textEn: 'Looking for another game? The full PC folder lives in "Mis Juegos By Susej".', style: 'caption' }
+    { type: 'Text', text: '¿El juego que buscas no está? La carpeta completa de PC vive en «Mis Juegos By Susej».', textEn: 'Looking for another game? The full PC folder lives in "Mis Juegos By Susej".', style: 'caption' },
+    { type: 'Button', key: 'volverBtn', variant: 'text', labelText: '← Volver al Inicio', labelTextEn: '← Back to Home', onPressed: 'volver', alignSelf: 'center' }
   ];
   return {
     type: 'Scaffold',
-    appBar: {
-      type: 'AppBar', mergeWithKinoBar: true, dense: true,
-      title: j.titulo, titleEn: j.titulo,
-      leading: { type: 'IconButton', icon: 'arrow_back', labelText: 'Volver', labelTextEn: 'Back', onPressed: 'volver' }
-    },
     body: {
       type: 'SingleChildScrollView', flex: 1,
       children: [{ type: 'Column', gap: 16, padding: { compact: 12, medium: 16, expanded: 24 }, children: cuerpo }]
@@ -215,11 +205,6 @@ const arbolJuego = function (j) {
 const arbolPerdido = function () {
   return {
     type: 'Scaffold',
-    appBar: {
-      type: 'AppBar', mergeWithKinoBar: true, dense: true,
-      title: 'SusejingGames', titleEn: 'SusejingGames',
-      leading: { type: 'IconButton', icon: 'arrow_back', labelText: 'Volver', labelTextEn: 'Back', onPressed: 'volver' }
-    },
     body: {
       type: 'Column', mainAxisAlignment: 'center', children: [
         { type: 'errorState', title: 'Ese juego no está en el catálogo', text: 'Puede que la carpeta de TeraBox haya cambiado. Vuelve al Inicio y elige otro.', icon: 'sports' },

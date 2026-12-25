@@ -1,7 +1,7 @@
 {
   "id": "susejinggames",
   "name": "SusejingGames",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "apiVersion": 14,
   "entry": "plugin.js",
   "description": "La biblia de juegos de Susejing: carpetas por consola (de PS1 a PS4, Switch, Wii, Xbox, portátiles y retro) y juegos de PC con portada, ficha y botón de descarga. Todo descarga desde TeraBox.",
@@ -45,6 +45,6 @@
   ],
   "signature": {
     "authorKey": "be399eb52081ebfee672d8dc768ee2ddb3c141a0fd55f8238c8c2290add57e7a",
-    "value": "6df9aa3142167b277ddd1a3f57f4d1754222c130980b8513bc0f49802da3824a65b1e260ed1e2dba493f916308f90eb0037f6cce28c9d54f0fa021dd17cbfd02"
+    "value": "f8ee18274e285027f19af968045707f1f513a56851f786b326e968035095cf3c7a8bd97b4ac0cba0f80b964d9d56f50e0e40c23f2600702dcfd3a1a783616101"
   }
 }
