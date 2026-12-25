@@ -17,10 +17,15 @@
 // una franja aparte: «Juegos PC» es una tarjeta más del mosaico, igual
 // que las consolas. Tocar una consola abre su vitrina propia con la
 // portada grande, su descripción y el botón de TeraBox.
+// v1.3.0 «LA SEGUNDA PARTIDA»: la vitrina de PS2 estrena su catálogo
+// juego por juego, igual que el de PC: 8 clásicos con portada, ficha
+// y descarga directa por los enlaces del canal Susejing Multiverse.
+// La maquinaria es genérica (CATALOGOS): cada consola que reciba sus
+// juegos enciende su propio catálogo sin tocar el resto.
 
 const TERABOX = 'https://1024terabox.com/s/19N2hFG0wVYUKYO2vQ0-PyQ';
 const KOFI = 'https://ko-fi.com/susejlegend';
-const VERSIÓN = '1.2.0 «La Vitrina»';
+const VERSIÓN = '1.3.0 «La Segunda Partida»';
 
 /* Las portadas de colección de cada sección (data URIs JPEG 400x225,
  * cada una dentro del tope de 200000 caracteres de Kino). Se generaron
@@ -201,6 +206,32 @@ const juegoPorId = function (id) {
   return null;
 };
 
+/* Los clásicos de PS2 con su enlace directo del canal Susejing
+ * Multiverse (tema «Juegos PS2»). Los que no viven en Steam van con el
+ * respaldo del Image; Gun lleva aviso: su enlace del canal quedó igual
+ * al de Obscure II y toca confirmarlo. */
+const JUEGOS_PS2 = [
+  { id: 'obscure', titulo: 'ObsCure', appid: 254460, genero: 'Survival horror', anio: 2004, link: 'https://teraboxapp.com/s/1nnOjG5T2oJBbbjjDa4DMYw', desc: 'El primer juego de la saga ObsCure: cinco estudiantes de una escuela privada encuentran un laboratorio donde se hacen experimentos con algunos alumnos.' },
+  { id: 'obscure2', titulo: 'Obscure II: The Aftermath', appid: 254480, genero: 'Survival horror', anio: 2007, link: 'https://teraboxapp.com/s/1qI1kUJcqfIc4lps898BrQQ', desc: 'Seis adolescentes norteamericanos intentan recuperarse de lo vivido en el instituto Leafmore, donde los experimentos científicos enfermaron a muchos de ellos.' },
+  { id: 'gun', titulo: 'Gun', genero: 'Acción y Western', anio: 2005, link: 'https://teraboxapp.com/s/1qI1kUJcqfIc4lps898BrQQ', desc: 'El Viejo Oeste de 1880: Arizona, Colorado, Kansas y Nuevo México, desde las montañas nevadas hasta las llanuras de la joven Dodge City.', aviso: 'Ojo: en el canal este enlace quedó igual al de Obscure II; si al abrirlo te descarga el otro juego, pásame el enlace correcto de Gun.' },
+  { id: 'gettingup', titulo: 'Marc Eckō\u2019s Getting Up: Contents Under Pressure', appid: 260190, genero: 'Acción', anio: 2006, link: 'https://teraboxapp.com/s/1Am9JW-0tgHk0CXLeAzE9ug', desc: 'Dos bandas callejeras compiten por «bombardear» la zona con sus tags; cada pintada toma su tiempo y hay que vigilar que la zona esté limpia de matones antes de firmar.' },
+  { id: 'bulletproof', titulo: '50 Cent: Bulletproof', genero: 'Acción', anio: 2005, link: 'https://teraboxapp.com/s/1M9QIQaDnw9ITQig2vr-S0g', desc: 'En el pellejo de 50 Cent: al tratar de liberar al secuestrado K-Dog en las calles de Nueva York, le disparan nueve veces y lo dan por muerto.' },
+  { id: 'coldfear', titulo: 'Cold Fear', genero: 'Survival horror', anio: 2005, link: 'https://teraboxapp.com/s/10MXtqK8SqLLyFWR12n9qVg', desc: 'Un barco ballenero ruso faena en Alaska y levanta las sospechas de la CIA; su expedición desaparece sin rastro y al final son los guardacostas los que abordan el barco.' },
+  { id: 'gow1', titulo: 'God of War', genero: 'Acción y mitología', anio: 2005, link: 'https://teraboxapp.com/s/1UtpNJPACzVzU9kCMfa-NKQ', desc: 'Una Grecia alternativa de dioses y titanes: Kratos recorre el Mar Egeo, una Atenas asaltada por Ares, el Desierto de las Almas Perdidas y el Templo de Pandora.' },
+  { id: 'gow2', titulo: 'God of War II', genero: 'Acción y mitología', anio: 2007, link: 'https://teraboxapp.com/s/1Hlv0_R3aIlA1D0lyyaS_qQ', desc: 'Kratos, ya dios de la guerra, arrasa Rodas y su Coloso; traicionado, cruza la Guarida de Tifón, la Isla de la Creación y el Tártaro para cambiar su destino.' }
+];
+
+/* El catálogo juego por juego de cada sección que ya lo tiene. Las
+ * demás vitrinas siguen mostrando su nota de «próxima versión». */
+const CATALOGOS = { ps2: JUEGOS_PS2 };
+const juegoDeSeccion = function (seccion, id) {
+  const lista = CATALOGOS[String(seccion || '')];
+  if (!lista) return null;
+  const k = String(id || '');
+  for (let i = 0; i < lista.length; i++) { if (lista[i].id === k) return lista[i]; }
+  return null;
+};
+
 /* El enlace de descarga de un juego: el directo del canal si lo hay,
  * si no, la raíz de TeraBox. */
 const enlaceJuego = function (j) {
@@ -218,12 +249,17 @@ const respaldoJuego = function (j) {
   };
 };
 
-/* Una ficha del mosaico de PC: portada + título; el toque abre la ficha. */
-const fichaJuego = function (j) {
+/* Una ficha del mosaico: portada + título; el toque abre la ficha. Los
+ * juegos de una sección (ps2, …) viajan con «seccion:id» en el arg. */
+const fichaJuego = function (j, seccion) {
+  if (typeof seccion !== 'string') seccion = '';
   const img = { type: 'Image', key: 'img_' + j.id, aspect: '2:3', fit: 'cover', fallback: respaldoJuego(j) };
   if (j.appid) img.url = portadaSteam(j.appid);
+  const tap = seccion
+    ? { event: 'abrirJuegoSeccion', arg: seccion + ':' + j.id }
+    : { event: 'abrirJuego', arg: j.id };
   return {
-    type: 'Card', key: 'juego_' + j.id, flush: true, onTap: { event: 'abrirJuego', arg: j.id },
+    type: 'Card', key: 'juego_' + j.id, flush: true, onTap: tap,
     children: [
       {
         type: 'Column',
@@ -333,7 +369,7 @@ const arbolPc = function (state) {
     { type: 'Text', text: 'Juegos de PC', textEn: 'PC games', style: 'h2', bold: true },
     { type: 'Text', text: lista.length + ' de ' + JUEGOS_PC.length + ' juegos. Toca una portada para ver su ficha y descargar.', textEn: lista.length + ' of ' + JUEGOS_PC.length + ' games. Tap a cover to see its card and download.', style: 'caption' },
     { type: 'Chips', key: 'chipsPc', options: CATS, value: filtro, onChanged: 'filtroPc' },
-    { type: 'GridView', key: 'juegosPc', columns: { compact: 2, medium: 3, expanded: 6 }, gap: 8, children: lista.map(fichaJuego) }
+    { type: 'GridView', key: 'juegosPc', columns: { compact: 2, medium: 3, expanded: 6 }, gap: 8, children: lista.map(function (j) { return fichaJuego(j); }) }
   ];
   return {
     type: 'Scaffold',
@@ -348,45 +384,58 @@ const arbolPc = function (state) {
  * botones de TeraBox y Donar. Su catálogo juego por juego llegará
  * cuando el canal comparta cada carpeta. */
 const arbolSeccion = function (s) {
+  const catalogo = CATALOGOS[s.key] || null;
+  const hijos = [
+    {
+      type: 'Card', key: 'vitrina', flush: true,
+      children: [
+        {
+          type: 'Image', key: 'porGrande', aspect: 'banner', fit: 'cover', url: PORTADAS[s.key],
+          fallback: {
+            type: 'Column', gap: 8, padding: 24, mainAxisAlignment: 'center', crossAxisAlignment: 'center',
+            children: [
+              { type: 'Icon', name: s.icon },
+              { type: 'Text', text: s.titulo, textEn: s.titulo, style: 'h3', bold: true }
+            ]
+          }
+        }
+      ]
+    },
+    { type: 'Text', text: s.titulo, textEn: s.titulo, style: 'h2', bold: true },
+    { type: 'Text', text: s.desc, textEn: s.desc, style: 'p' }
+  ];
+  if (catalogo) {
+    hijos.push({ type: 'Text', text: 'El catálogo', textEn: 'The catalog', style: 'h3', bold: true });
+    hijos.push({
+      type: 'Text', style: 'caption',
+      text: catalogo.length + ' juego' + (catalogo.length === 1 ? '' : 's') + ' con ficha, portada y descarga directa del canal Susejing Multiverse. Toca una portada para verlo.',
+      textEn: catalogo.length + ' game' + (catalogo.length === 1 ? '' : 's') + ' with a card, cover and a direct download from the Susejing Multiverse channel. Tap a cover to see it.',
+    });
+    hijos.push({
+      type: 'GridView', key: 'cat_' + s.key,
+      columns: { compact: 2, medium: 3, expanded: 6 }, gap: 8,
+      children: catalogo.map(function (j) { return fichaJuego(j, s.key); })
+    });
+  } else {
+    hijos.push({
+      type: 'Text', style: 'caption',
+      text: 'La descarga abre esta sección en «Mis Juegos By Susej» de TeraBox. Su catálogo juego por juego, con portadas y fichas como el de PC, llega en una próxima versión.',
+      textEn: 'The download opens this section in Susejing\u2019s TeraBox. Its game-by-game catalog, with covers and cards like the PC one, arrives in a future version.'
+    });
+  }
+  hijos.push({
+    type: 'Row', gap: 12, children: [
+      { type: 'ElevatedButton', icon: 'link', labelText: 'Abrir en TeraBox', labelTextEn: 'Open TeraBox', onPressed: { go: { url: { href: TERABOX, title: s.titulo + ' — Mis Juegos By Susej' } } } },
+      { type: 'TextButton', labelText: 'Donar', labelTextEn: 'Donate', onPressed: { go: { url: { href: KOFI, title: 'Apoyar a Susejing en Ko-fi' } } } }
+    ]
+  });
+  hijos.push({ type: 'Button', key: 'volverBtn', variant: 'text', labelText: '← Volver', labelTextEn: '← Back', onPressed: 'volver', alignSelf: 'center' });
   return {
     type: 'Scaffold',
     body: {
       type: 'SingleChildScrollView', flex: 1,
       children: [
-        {
-          type: 'Column', gap: 16, padding: { compact: 12, medium: 16, expanded: 24 }, crossAxisAlignment: 'stretch',
-          children: [
-            {
-              type: 'Card', key: 'vitrina', flush: true,
-              children: [
-                {
-                  type: 'Image', key: 'porGrande', aspect: 'banner', fit: 'cover', url: PORTADAS[s.key],
-                  fallback: {
-                    type: 'Column', gap: 8, padding: 24, mainAxisAlignment: 'center', crossAxisAlignment: 'center',
-                    children: [
-                      { type: 'Icon', name: s.icon },
-                      { type: 'Text', text: s.titulo, textEn: s.titulo, style: 'h3', bold: true }
-                    ]
-                  }
-                }
-              ]
-            },
-            { type: 'Text', text: s.titulo, textEn: s.titulo, style: 'h2', bold: true },
-            { type: 'Text', text: s.desc, textEn: s.desc, style: 'p' },
-            {
-              type: 'Text', style: 'caption',
-              text: 'La descarga abre esta sección en «Mis Juegos By Susej» de TeraBox. Su catálogo juego por juego, con portadas y fichas como el de PC, llega en una próxima versión.',
-              textEn: 'The download opens this section in Susejing\u2019s TeraBox. Its game-by-game catalog, with covers and cards like the PC one, arrives in a future version.'
-            },
-            {
-              type: 'Row', gap: 12, children: [
-                { type: 'ElevatedButton', icon: 'link', labelText: 'Abrir en TeraBox', labelTextEn: 'Open TeraBox', onPressed: { go: { url: { href: TERABOX, title: s.titulo + ' — Mis Juegos By Susej' } } } },
-                { type: 'TextButton', labelText: 'Donar', labelTextEn: 'Donate', onPressed: { go: { url: { href: KOFI, title: 'Apoyar a Susejing en Ko-fi' } } } }
-              ]
-            },
-            { type: 'Button', key: 'volverBtn', variant: 'text', labelText: '← Volver', labelTextEn: '← Back', onPressed: 'volver', alignSelf: 'center' }
-          ]
-        }
+        { type: 'Column', gap: 16, padding: { compact: 12, medium: 16, expanded: 24 }, crossAxisAlignment: 'stretch', children: hijos }
       ]
     }
   };
@@ -404,7 +453,10 @@ const arbolJuego = function (j) {
     { type: 'Text', text: j.titulo, textEn: j.titulo, style: 'h2', bold: true },
     { type: 'Text', text: j.genero + ' · ' + j.anio, textEn: j.genero + ' · ' + j.anio, style: 'caption' },
     { type: 'Text', text: j.desc, textEn: j.desc, style: 'p' },
-    nota,
+    nota
+  ];
+  if (typeof j.aviso === 'string' && j.aviso) cuerpo.push({ type: 'Text', text: j.aviso, textEn: j.aviso, style: 'caption' });
+  cuerpo.push(
     {
       type: 'Row', gap: 12, children: [
         { type: 'ElevatedButton', icon: 'download', labelText: 'Descargar', labelTextEn: 'Download', onPressed: { go: { url: { href: enlaceJuego(j), title: 'Descargar ' + j.titulo + ' — TeraBox' } } } },
@@ -412,7 +464,7 @@ const arbolJuego = function (j) {
       ]
     },
     { type: 'Button', key: 'volverBtn', variant: 'text', labelText: '← Volver', labelTextEn: '← Back', onPressed: 'volver', alignSelf: 'center' }
-  ];
+  );
   return {
     type: 'Scaffold',
     body: {
@@ -441,8 +493,9 @@ async function screen(arg) {
   const route = a.route && typeof a.route === 'object' ? a.route : { name: 'main', params: {} };
   const nombre = String(route.name || 'main');
   if (nombre === 'juego') {
-    const j = juegoPorId(route.params && route.params.id);
-    return j ? arbolJuego(j) : arbolPerdido('Ese juego no está en el catálogo', 'Puede que la carpeta de TeraBox haya cambiado. Vuelve al Inicio y elige otro.');
+    const params = route.params && typeof route.params === 'object' ? route.params : {};
+    const j = params.seccion ? juegoDeSeccion(params.seccion, params.id) : juegoPorId(params.id);
+    return j ? arbolJuego(j) : arbolPerdido('Ese juego no está en el catálogo', 'Puede que la carpeta de TeraBox haya cambiado. Vuelve y elige otro.');
   }
   if (nombre === 'seccion') {
     const s = sistemaPorId(route.params && route.params.id);
@@ -459,6 +512,14 @@ async function screenEvent(e) {
     const id = String(ev.arg || '');
     if (!juegoPorId(id)) return { toast: 'Ese juego no está en el catálogo.' };
     return { route: { push: 'juego', params: { id } } };
+  }
+  if (nombre === 'abrirJuegoSeccion') {
+    const arg = String(ev.arg || '');
+    const corte = arg.indexOf(':');
+    if (corte < 1 || corte >= arg.length - 1) return { toast: 'Ese juego no está en el catálogo.' };
+    const seccion = arg.slice(0, corte), id = arg.slice(corte + 1);
+    if (!juegoDeSeccion(seccion, id)) return { toast: 'Ese juego no está en el catálogo.' };
+    return { route: { push: 'juego', params: { id, seccion } } };
   }
   if (nombre === 'abrirPc') return { route: { push: 'pc' } };
   if (nombre === 'abrirSeccion') {
