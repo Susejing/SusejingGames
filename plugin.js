@@ -22,10 +22,13 @@
 // y descarga directa por los enlaces del canal Susejing Multiverse.
 // La maquinaria es genérica (CATALOGOS): cada consola que reciba sus
 // juegos enciende su propio catálogo sin tocar el resto.
+// v1.4.0 «LA TERCERA PARTIDA»: le toca a la Xbox 360: 15 juegos del
+// canal con ficha, portada y descarga directa. Dead Island de PC
+// recupera portada real (la Definitive de Steam; su appid viejo murió).
 
 const TERABOX = 'https://1024terabox.com/s/19N2hFG0wVYUKYO2vQ0-PyQ';
 const KOFI = 'https://ko-fi.com/susejlegend';
-const VERSIÓN = '1.3.0 «La Segunda Partida»';
+const VERSIÓN = '1.4.0 «La Tercera Partida»';
 
 /* Las portadas de colección de cada sección (data URIs JPEG 400x225,
  * cada una dentro del tope de 200000 caracteres de Kino). Se generaron
@@ -152,7 +155,7 @@ const JUEGOS_PC = [
   { id: 'mgrr', titulo: 'Metal Gear Rising: Revengeance', appid: 235460, cat: 'accion', genero: 'Acción', anio: 2014, link: 'https://teraboxapp.com/s/12yB_RIPS5vDRiUMlk3_xAw', desc: 'Raiden, ninja mitad humano y mitad cyborg, corta todo a su paso con su katana de alta frecuencia. Versión PC con los tres DLC.' },
   { id: 'payday2', titulo: 'PAYDAY 2', appid: 218620, cat: 'shooter', genero: 'FPS cooperativo', anio: 2013, link: 'https://teraboxapp.com/s/1Nqh4SwhMobv7h9RFOC0HqQ', desc: 'Criminales profesionales, robos de alta intensidad y el «gran golpe»: coopera o cae. ¡Ha llegado el día de paga!' },
   { id: 'payday1', titulo: 'PAYDAY: The Heist', appid: 24240, cat: 'shooter', genero: 'FPS cooperativo', anio: 2011, link: 'https://teraboxapp.com/s/1kUsF9BtVSWyylS7kk-XFYg', desc: 'Atracos rápidos, robos planificados y misiones mafiosas mientras la policía aprieta: el heredero del heist original.' },
-  { id: 'deadtland', titulo: 'Dead Island GOTY', appid: 9130, cat: 'terror', genero: 'Terror cooperativo', anio: 2011, link: 'https://www.1024tera.com/spanish/sharing/link?surl=iso0o12KqMtw3CFNypwrQw', desc: 'Game of the Year: el survival horror cooperativo original con el modo Bloodbath Arena, la misión Ryder White y «El Destripador».' },
+  { id: 'deadtland', titulo: 'Dead Island GOTY', appid: 383150, cat: 'terror', genero: 'Terror cooperativo', anio: 2011, link: 'https://www.1024tera.com/spanish/sharing/link?surl=iso0o12KqMtw3CFNypwrQw', desc: 'Game of the Year: el survival horror cooperativo original con el modo Bloodbath Arena, la misión Ryder White y «El Destripador».' },
   { id: 'prototype', titulo: 'Prototype', appid: 10150, cat: 'accion', genero: 'Acción', anio: 2009, link: 'https://teraboxapp.com/s/13NJ5jBuemYeB3xZpQmUsfA', desc: 'Eres el Prototipo: Alex Mercer, sin recuerdos y con poderes de transformación. Garras, hojas, látigos… y consume a cualquiera para tomar su apariencia.' },
   { id: 'prototype2', titulo: 'Prototype 2', appid: 115320, cat: 'accion', genero: 'Acción', anio: 2012, link: 'https://teraboxapp.com/s/1LoacJJ2hkU7dWf6_VSeT5Q', desc: 'James Heller, el nuevo Prototipo: cambia de forma, inyecta el virus Blacklight y convierte enemigos en biobombas.' },
   { id: 'tlou1', titulo: 'The Last of Us Part I', appid: 1888930, cat: 'accion', genero: 'Acción y aventura', anio: 2023, link: 'https://teraboxapp.com/s/1bI6sI2xm-gXPSmQTX7EszA', desc: 'Joel recibe el encargo de sacar en secreto a Ellie, de 14 años, de una zona de cuarentena. El galardonado juego de PlayStation llega a PC.' },
@@ -221,9 +224,28 @@ const JUEGOS_PS2 = [
   { id: 'gow2', titulo: 'God of War II', genero: 'Acción y mitología', anio: 2007, link: 'https://teraboxapp.com/s/1Hlv0_R3aIlA1D0lyyaS_qQ', desc: 'Kratos, ya dios de la guerra, arrasa Rodas y su Coloso; traicionado, cruza la Guarida de Tifón, la Isla de la Creación y el Tártaro para cambiar su destino.' }
 ];
 
+/* Los 15 juegos del tema «Juegos Xbox 360» del canal, con su enlace directo. */
+const JUEGOS_X360 = [
+  { id: 'alicemr', titulo: 'Alice: Madness Returns', appid: 19680, genero: 'Terror psicológico', anio: 2011, link: 'https://teraboxapp.com/s/1bgrKbmQJmzaSVKF49xi1hA', desc: 'Once años después del incendio que acabó con su familia, Alicia sale del Manicomio Rutledge tras enfrentar sus demonios adentrándose en el País de las Maravillas. Pero el daño psicológico de aquella noche sigue vivo. Secuela de «American McGee\u2019s Alice» (2000).' },
+  { id: 'alanwake', titulo: 'Alan Wake', appid: 108710, genero: 'Terror psicológico', anio: 2010, link: 'https://teraboxapp.com/s/162b82FKqmj3cSzHPA0vEvQ', desc: 'El novelista de terror Alan Wake busca a su esposa desaparecida durante unas vacaciones en Bright Falls, Washington. En la búsqueda descubre que los sucesos de su última novela, que ni siquiera recuerda haber escrito, cobran vida.' },
+  { id: 'bully', titulo: 'Bully: Scholarship Edition', appid: 12200, genero: 'Acción y aventura', anio: 2008, link: 'https://teraboxapp.com/s/1gooy-wm12-llruUm1UIFYw', desc: 'Jimmy llega a la academia Bullworth con un prontuario de expulsiones por lenguaje obsceno, violencia, insolencia y grafitis. El director Crabblesnitch le deja claro: en Bullworth se comporta, o ellos harán que se comporte.' },
+  { id: 'crashtitans', titulo: 'Crash of the Titans', genero: 'Plataformas', anio: 2007, link: 'https://teraboxapp.com/s/1LIFqTeKzkIYAitSqnizJnQ', desc: 'Coco termina su reciclador de mantequilla y manda a Crash por una herramienta; al volver, Crash ve el dirigible de Cortex llevándose a Coco y a Aku Aku. Crash arroja un proyectil y Aku Aku cae en lo profundo del bosque.' },
+  { id: 'crashmom', titulo: 'Crash: Mind Over Mutant', genero: 'Plataformas', anio: 2008, link: 'https://teraboxapp.com/s/1KqpsnbBW4nsVeKzUE0zrEQ', desc: 'Un año después de Crash of the Titans: Cortex y N. Brio crean el NUV, un aparato que transforma a las criaturas en poderosas fieras, y lo anuncian por televisión engañando a Crash, Coco y Crunch con falsas tareas beneficiosas.' },
+  { id: 'darksiders1', titulo: 'Darksiders', appid: 50620, genero: 'Acción y aventura', anio: 2010, link: 'https://teraboxapp.com/s/1k-_5ADqGR1x5EEi5j7dkWg', desc: 'Engañado por las fuerzas del mal para provocar el fin del mundo, Guerra, el primer jinete del Apocalipsis, es acusado de incitar una guerra entre el Cielo y el Infierno. Despojado de sus poderes ante el Consejo Carbonizado, vuelve a la Tierra a buscar la verdad y castigar a los responsables.' },
+  { id: 'darksiders2', titulo: 'Darksiders II', genero: 'Acción y aventura', anio: 2012, link: 'https://teraboxapp.com/s/16GVEmGIggv13ZPAPTzUifA', desc: 'Despertada por el fin del mundo, la Muerte, el más temido de los cuatro jinetes, se embarca en una misión para limpiar el nombre de su hermano Guerra. Por el camino descubre un antiguo rencor que amenaza a toda la Creación. ¡La Muerte vive!' },
+  { id: 'deadisland', titulo: 'Dead Island', appid: 383150, genero: 'Mundo abierto zombi', anio: 2011, link: 'https://teraboxapp.com/s/1-lssP-xGNxoIpewGpso0vQ', desc: 'El reto de la supervivencia en una isla infestada de zombis con un mayor énfasis en el combate cuerpo a cuerpo: los cuatro protagonistas resisten como puedan usando como arma todo lo que puedan encontrar.' },
+  { id: 'riptide', titulo: 'Dead Island: Riptide', appid: 383180, genero: 'Mundo abierto zombi', anio: 2013, link: 'https://teraboxapp.com/s/1veq7420zWghkmdQqXDUWtw', desc: 'Inmediatamente después del final de Dead Island: los cuatro supervivientes inmunes aterrizan en un barco militar tras escapar de la isla prisión, y de inmediato son detenidos por el coronel Sam Hardy y el civil VIP Frank Serpo.' },
+  { id: 'halo3', titulo: 'Halo 3', genero: 'FPS', anio: 2007, link: 'https://teraboxapp.com/s/1mYmoJXbipY0El92Su8Q1vw', desc: 'Dos semanas después de Halo 2: John-117 hace un aterrizaje forzoso en el este de África, es hallado por el Sargento Johnson y un grupo de marines, y junto al Inquisidor se movilizan hacia el punto de extracción, interceptado por varios grupos Covenant.' },
+  { id: 'halo3odst', titulo: 'Halo 3: ODST', genero: 'FPS', anio: 2009, link: 'https://teraboxapp.com/s/1w-niob0r-Q5izjr1fQ12IQ', desc: 'El pelotón del Novato desciende en sus cápsulas HEV sobre la ciudad, pero Dare las desvía justo antes de que la nave Covenant haga una ruptura en el espacio: el equipo se dispersa. Seis horas después, el Novato despierta y busca a sus compañeros guiado por el casco de Dare.' },
+  { id: 'halo4', titulo: 'Halo 4', genero: 'FPS', anio: 2012, link: 'https://teraboxapp.com/s/1A50QvsOLKlGTSCuuHoDOaA', desc: 'Cinco años después de los eventos de Halo 3: el Jefe Maestro y su inseparable IA Cortana caen a un misterioso planeta, donde descubren un antiguo y poderoso mal que amenaza con aniquilar todo rastro de vida humana.' },
+  { id: 'justcause1', titulo: 'Just Cause', genero: 'Mundo abierto', anio: 2006, link: 'https://teraboxapp.com/s/1Nxi5VcVsf3pQImeEcTQl3A', desc: 'En la ficticia isla tropical de San Esperito, el agente de la CIA Rico Rodríguez se mete en la guerra entre la guerrilla y el gobierno para derrocar al dictador, aliándose sin escrúpulos con la guerrilla y la mafia contra los mercenarios Black Hand y el cartel Montano.' },
+  { id: 'justcause2', titulo: 'Just Cause 2', appid: 8190, genero: 'Mundo abierto', anio: 2010, link: 'https://teraboxapp.com/s/1tIt6J4Xz7k1Wkgeynr4XDA', desc: 'En la piel del agente Rico Rodríguez, el arma más poderosa de la Agencia, aterriza en la isla de Panau para enfrentarse a su régimen militar y localizar a tu antiguo jefe y mentor, que ha escapado con una fortuna en dinero e información de la Agencia.' },
+  { id: 'dainquis', titulo: 'Dragon Age: Inquisition', appid: 1222690, genero: 'RPG de acción', anio: 2014, link: 'https://teraboxapp.com/s/1rs3bDoF1kn0QBpIAqhx90g', desc: 'Una guerra civil entre magos y templarios desangra Thedas mientras una brecha se abre en el cielo. BioWare confirmó a Dorian, su primer personaje masculino jugable abiertamente homosexual: un mago de Tevinter.' }
+];
+
 /* El catálogo juego por juego de cada sección que ya lo tiene. Las
  * demás vitrinas siguen mostrando su nota de «próxima versión». */
-const CATALOGOS = { ps2: JUEGOS_PS2 };
+const CATALOGOS = { ps2: JUEGOS_PS2, xbox360: JUEGOS_X360 };
 const juegoDeSeccion = function (seccion, id) {
   const lista = CATALOGOS[String(seccion || '')];
   if (!lista) return null;

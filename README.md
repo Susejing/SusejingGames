@@ -5,6 +5,9 @@ La biblia de juegos de Susejing dentro de Kino: un catálogo de «Mis Juegos By 
 retro— y el catálogo de **Juegos PC By SusejLegend** juego por juego, con portada,
 ficha y botón de descarga que abre TeraBox.
 
+- **v1.4.0 «La Tercera Partida»**: le toca a la **Xbox 360**: 15 juegos del
+  canal con ficha, portada y descarga directa, y Dead Island de PC recupera
+  portada real.
 - **v1.3.0 «La Segunda Partida»**: estrena el catálogo de **Juegos PS2**: 8 juegos
   del canal con ficha, portada y descarga directa. Ahora tocar una consola puede
   abrir su catálogo juego por juego, no solo su vitrina.
