@@ -1,10 +1,10 @@
 {
   "id": "susejinggames",
   "name": "SusejingGames",
-  "version": "1.7.1",
+  "version": "1.8.0",
   "apiVersion": 14,
   "entry": "plugin.js",
-  "description": "La biblia de juegos de Susejing: 33 secciones con portada de colección, catálogos de 70 juegos de PC, 8 de PS2, 15 de Xbox 360, 16 de Switch y 8 de Wii, ahora con portadas reales de internet en casi todas las fichas.",
+  "description": "La biblia de juegos de Susejing: 33 secciones con portada de colección, catálogos de 70 juegos de PC, 8 de PS2, 15 de Xbox 360, 16 de Switch, 8 de Wii y 4 de PS3, con portadas reales de internet en casi todas las fichas.",
   "author": "Susejing",
   "homepage": "https://github.com/Susejing/SusejingGames",
   "hosts": [
@@ -49,6 +49,6 @@
   ],
   "signature": {
     "authorKey": "be399eb52081ebfee672d8dc768ee2ddb3c141a0fd55f8238c8c2290add57e7a",
-    "value": "5f46b97130c24045c4c166fb8c362df1b7f2a821799952ed9296ea0b509534db44cf436cc883436ff0219b050135414ef8962213a7674f2c5a173d95f991cb03"
+    "value": "17510091788ec9979fd592c837c2cb7410a602222ef26b2aa0d79e740249e31a18864e57e96b407e1f44d45a9fbd0c9ab74e9b8249ff5b47eb6acd53de2e0d02"
   }
 }

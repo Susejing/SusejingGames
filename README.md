@@ -5,6 +5,9 @@ La biblia de juegos de Susejing dentro de Kino: un catálogo de «Mis Juegos By 
 retro— y el catálogo de **Juegos PC By SusejLegend** juego por juego, con portada,
 ficha y botón de descarga que abre TeraBox.
 
+- **v1.8.0 «La Octava Partida»**: la PS3 enciende su catálogo: God of War III,
+  God of War: Ascension, God of War Collection y Uncharted: Drake's Fortune del
+  canal; ObsCure, Obscure II y Getting Up cambian su Steam muerto por caja real.
 - **v1.7.1 «La Séptima Partida»**: las portadas de internet migran a cajas reales de
   MobyGames y estrenan portada FIFA, Prototype 1/2 y los dos Crash: Mind Over Mutant;
   solo Terror 4K queda con respaldo.
