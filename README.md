@@ -5,6 +5,10 @@ La biblia de juegos de Susejing dentro de Kino: un catálogo de «Mis Juegos By 
 retro— y el catálogo de **Juegos PC By SusejLegend** juego por juego, con portada,
 ficha y botón de descarga que abre TeraBox.
 
+- **v1.7.0 «La Sexta Partida»**: portadas reales de internet para las fichas que
+  no tenían Steam: 30 juegos estrenan imagen propia (vía Wikimedia) y Watch Dogs
+  aparece en Steam; solo Terror 4K y los dos Crash: Mind Over Mutant siguen con
+  respaldo de colección.
 - **v1.6.0 «La Quinta Partida»**: la Wii enciende su catálogo: 8 juegos del
   canal (las dos galaxias de Mario, el terror de The Calling y Ju-On…).
 - **v1.5.0 «La Cuarta Partida»**: la Switch entra al baile: 16 juegos del
