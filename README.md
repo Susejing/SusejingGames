@@ -5,6 +5,11 @@ La biblia de juegos de Susejing dentro de Kino: un catálogo de «Mis Juegos By 
 retro— y el catálogo de **Juegos PC By SusejLegend** juego por juego, con portada,
 ficha y botón de descarga que abre TeraBox.
 
+- **v1.13.0 «La Decimotercera Partida»**: llega Batocera PS4 con portada de colección y su
+  ficha «Disfruta de Batocera» (imagen Batocera 40 de 256 GB creada por SusejLegend, en 4
+  partes RAR listas para instalar), y la sección de los 60 juegos PS1 autoejecutables
+  enciende su catálogo: 54 fichas con caja original de MobyGames (o respaldo elegante),
+  sinopsis y descarga que abre la carpeta de la sección en TeraBox.
 - **v1.12.0 «La Duodécima Partida»**: la PS1 enciende su catálogo con 6 clásicos
   del canal: C-12: Final Resistance, Sled Storm, Mission: Impossible, South Park
   Rally, el Spider-Man de Neversoft y MediEvil, todos con caja original de

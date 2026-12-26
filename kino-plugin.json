@@ -1,10 +1,10 @@
 {
   "id": "susejinggames",
   "name": "SusejingGames",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "apiVersion": 14,
   "entry": "plugin.js",
-  "description": "La biblia de juegos de Susejing: 33 secciones con portada de colección y catálogo de 189 juegos de PC con portada real (Steam o caja original) navegado por páginas, 6 de PS1, 8 de PS2, 15 de Xbox 360, 16 de Switch, 8 de Wii y 4 de PS3, por TeraBox.",
+  "description": "La biblia de juegos de Susejing: 33 secciones con portada de colección, Batocera PS4 (imagen de 256 GB por SusejLegend), catálogo de 189 juegos de PC por páginas, 54 juegos PS1 autoejecutables y catálogos de PS1, PS2, Xbox 360, Switch, Wii y PS3, por TeraBox.",
   "author": "Susejing",
   "homepage": "https://github.com/Susejing/SusejingGames",
   "hosts": [
@@ -49,6 +49,6 @@
   ],
   "signature": {
     "authorKey": "be399eb52081ebfee672d8dc768ee2ddb3c141a0fd55f8238c8c2290add57e7a",
-    "value": "6393359e1aad1d6ce86092ee2ea106547a5b4fde74e25b18f6624937ba27d9cda0993b1ea4ca88e144baaf3e9208d0547d496faf1478445f81bc4cdea48bf003"
+    "value": "01f7824f8d0970684a7a52d7f59126d7f63c8315bb92134649edf25e4fc915e76b172a1c9e3600d4b991a969559c96eb50466c70b94a7442fc48a7386d371306"
   }
 }
