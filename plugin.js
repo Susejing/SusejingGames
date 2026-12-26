@@ -420,7 +420,16 @@ const JUEGOS_PS3 = [
 
 /* El catálogo juego por juego de cada sección que ya lo tiene. Las
  * demás vitrinas siguen mostrando su nota de «próxima versión». */
-const CATALOGOS = { ps2: JUEGOS_PS2, xbox360: JUEGOS_X360, switch: JUEGOS_SWITCH, wii: JUEGOS_WII, ps3: JUEGOS_PS3 };
+const JUEGOS_PS1 = [
+  { id: 'c12', titulo: 'C-12: Final Resistance', img: 'https://cdn.mobygames.com/covers/62564-c-12-final-resistance-playstation-front-cover.jpg', genero: 'Acción y ciencia ficción', anio: 2001, link: 'https://teraboxapp.com/s/1Rv4qPVfLwHqzsh2w4ZS7Ug', desc: 'La Tierra del futuro: los extraterrestres invaden el planeta para cosechar sus recursos de carbono. La última esperanza de la resistencia subterránea es el arma definitiva, el teniente Riley Vaughan, un soldado humano mejorado cibernéticamente.' },
+  { id: 'sledstorm', titulo: 'Sled Storm', img: 'https://cdn.mobygames.com/covers/254933-sled-storm-playstation-front-cover.jpg', genero: 'Carreras', anio: 1999, link: 'https://teraboxapp.com/s/1LsUa-6EUkJyJVDQgT_cWaA', desc: 'Carreras de motos de nieve con circuitos sembrados de atajos: paneles, figuras y animales aplastados dan puntos extra y la clasificación vale por tiempo o por acumulación. Seis pilotos (Ryan, Tracey, Gio, Travis, Nadia y Jay) y modos de carrera rápida, campeonato y contrarreloj.' },
+  { id: 'mision', titulo: 'Mission: Impossible', img: 'https://cdn.mobygames.com/covers/44414-mission-impossible-playstation-front-cover.jpg', genero: 'Acción y espionaje', anio: 1998, link: 'https://teraboxapp.com/s/11Dw19xqDpb5HvavjHM9Dkw', desc: 'El juego de acción y aventuras de Infogrames basado libremente en la película de 1996: misiones de espionaje en las que disfrazarse, infiltrarse y usar los gadgets del IMF importa tanto como disparar.' },
+  { id: 'sprally', titulo: 'South Park Rally', img: 'https://cdn.mobygames.com/covers/771137-south-park-rally-playstation-front-cover.jpg', genero: 'Carreras', anio: 2000, link: 'https://teraboxapp.com/s/1OjnFt0l0CYkx9bGDansKVQ', desc: 'Un campeonato de carreras ambientado en el pueblo ficticio de South Park. Hay modos multijugador, arcade y campeonato, y solo el campeonato desbloquea las características adicionales.' },
+  { id: 'spidermanps1', titulo: 'Spider-Man', img: 'https://cdn.mobygames.com/covers/12193-spider-man-playstation-front-cover.jpg', genero: 'Acción y aventura', anio: 2000, link: 'https://teraboxapp.com/s/1Qe7Dznf4SIF3zVZU7v0RDg', desc: 'El juego de acción y aventura de Neversoft del año 2000, basado en los cómics de Stan Lee y Steve Ditko: Spider-Man trepa, se columpia y reparte telarañas por Nueva York para frenar la amenaza de los simbiontes.' },
+  { id: 'medievil', titulo: 'MediEvil', img: 'https://cdn.mobygames.com/covers/196842-medievil-playstation-front-cover.jpg', genero: 'Acción y aventura', anio: 1998, link: 'https://teraboxapp.com/s/1TLVwY1oRUeS4wWhBxszzQA', desc: 'El hechicero Zarok lanzó un hechizo que convierte a los aldeanos en bestias y resucita sin querer a Sir Daniel Fortesque, caballero muerto en batalla. Ahora Sir Dan debe expiar su innoble muerte: avanzar nivel a nivel destruyendo a los enemigos y jefes que se crucen hasta vencer a Zarok.' }
+];
+
+const CATALOGOS = { ps1: JUEGOS_PS1, ps2: JUEGOS_PS2, xbox360: JUEGOS_X360, switch: JUEGOS_SWITCH, wii: JUEGOS_WII, ps3: JUEGOS_PS3 };
 const juegoDeSeccion = function (seccion, id) {
   const lista = CATALOGOS[String(seccion || '')];
   if (!lista) return null;

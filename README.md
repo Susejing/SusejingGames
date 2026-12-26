@@ -5,6 +5,10 @@ La biblia de juegos de Susejing dentro de Kino: un catálogo de «Mis Juegos By 
 retro— y el catálogo de **Juegos PC By SusejLegend** juego por juego, con portada,
 ficha y botón de descarga que abre TeraBox.
 
+- **v1.12.0 «La Duodécima Partida»**: la PS1 enciende su catálogo con 6 clásicos
+  del canal: C-12: Final Resistance, Sled Storm, Mission: Impossible, South Park
+  Rally, el Spider-Man de Neversoft y MediEvil, todos con caja original de
+  MobyGames y descarga directa de TeraBox.
 - **v1.11.0 «La Onceava Partida»**: Kino cortaba el mosaico de PC en ~119 fichas
   sin avisar; ahora el catálogo se navega por páginas de a 90 con botones
   «‹ Anterior» y «Siguiente ›» (189 juegos en 3 páginas, todos a la vista).
